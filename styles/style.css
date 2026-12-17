@@ -1,0 +1,397 @@
+/* Mobile first: базовые стили для экранов от 375px. */
+.page {
+  min-block-size: 100vh;
+  background-color: var(--page-bg);
+  background-image: var(--cover-image);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  color: var(--text-color);
+  font-family: 'IBM Plex mono', monospace;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+/* Переиспользуемое оформление углов шапки и подвала. */
+.decorated-zone {
+  position: relative;
+}
+
+.decorated-zone::before,
+.decorated-zone::after {
+  position: absolute;
+  z-index: 1;
+  inline-size: 25px;
+  block-size: 25px;
+  pointer-events: none;
+  content: '';
+}
+
+.decorated-zone::before {
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  border-block-start: 1px solid var(--decor-color);
+  border-inline-end: 1px solid var(--decor-color);
+}
+
+.decorated-zone::after {
+  inset-block-end: 10px;
+  inset-inline-start: 10px;
+  border-block-end: 1px solid var(--decor-color);
+  border-inline-start: 1px solid var(--decor-color);
+}
+
+.header {
+  display: grid;
+  grid-template-rows: 1fr min-content 1fr;
+  block-size: 100vh;
+  min-block-size: 668px;
+  padding: 10px;
+}
+
+.rec-decor {
+  position: absolute;
+  inset-block-start: 11px;
+  inset-inline-end: 39px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--decor-color);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.rec-decor::after {
+  display: block;
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  background-color: currentColor;
+  box-shadow: 0 0 4px currentColor;
+  content: '';
+}
+
+.header__theme-menu {
+  align-self: start;
+  justify-self: end;
+  margin-block-start: 65px;
+}
+
+.header__theme-menu-list {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 10px;
+}
+
+.header__theme-menu-button {
+  border: 1px solid transparent;
+  block-size: 26px;
+  padding: 0 12px;
+  background-color: transparent;
+  color: var(--decor-color);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1.3;
+  text-transform: lowercase;
+  cursor: pointer;
+}
+
+.header__theme-menu-button:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--decor-color) 45%, transparent);
+}
+
+.header__theme-menu-button:focus {
+  outline: none;
+}
+
+.header__theme-menu-button:focus-visible {
+  border-block-end-color: currentColor;
+}
+
+.header__theme-menu-button_active {
+  border-color: currentColor;
+  pointer-events: none;
+}
+
+.page-title {
+  color: var(--hero-title);
+  font-weight: 700;
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  line-height: 0.83;
+}
+
+.shadow-decor {
+  text-shadow: 4px 4px 0 var(--accent-color);
+}
+
+.header .page-title {
+  justify-self: start;
+  align-self: center;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.header__title {
+  align-self: center;
+  justify-self: end;
+  inline-size: 100%;
+  font-weight: 700;
+}
+
+.title-decor {
+  background-color: var(--accent-color);
+  color: var(--title-ink);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.main {
+  display: grid;
+  gap: 50px;
+  padding: 40px 10px;
+}
+
+.section {
+  display: grid;
+  gap: 20px;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.section__heading {
+  color: var(--section-heading);
+}
+
+.articles-list {
+  display: grid;
+  gap: 20px;
+}
+
+.article {
+  min-inline-size: 0;
+}
+
+.article > .title {
+  margin-block-end: 10px;
+}
+
+.article p + p {
+  margin-block-start: 10px;
+}
+
+.article__title_tip {
+  font-weight: 400;
+}
+
+.article__link {
+  text-decoration: none;
+  text-shadow: 2px 2px 0 var(--link-shadow);
+}
+
+.article__link:hover {
+  border-block-end: 1px solid currentColor;
+}
+
+.article__link:focus {
+  outline: none;
+}
+
+.article__link:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+}
+
+.section-how__content {
+  display: grid;
+  gap: 20px;
+}
+
+.section-gallery {
+  display: block;
+}
+
+.section-gallery__title {
+  margin-block-end: 10px;
+}
+
+.gallery-list {
+  display: grid;
+  gap: 10px;
+}
+
+.gallery-list__item {
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.gallery-list__item-img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  object-fit: cover;
+  object-position: center;
+}
+
+.footer {
+  display: grid;
+  place-items: center;
+  block-size: 100vh;
+  min-block-size: 668px;
+  padding: 10px;
+}
+
+.footer .page-title {
+  max-inline-size: 100%;
+  font-size: clamp(6.25rem, 26vw, 7.25rem);
+}
+
+/* Планшет и более широкие окна: 768px и выше. */
+@media (width >= 768px) {
+  .decorated-zone::before {
+    inset-block-start: 20px;
+    inset-inline-end: 20px;
+  }
+
+  .decorated-zone::after {
+    inset-block-end: 20px;
+    inset-inline-start: 20px;
+  }
+
+  .header,
+  .footer {
+    min-block-size: 1024px;
+    padding: 20px;
+  }
+
+  .rec-decor {
+    inset-block-start: 21px;
+    inset-inline-end: 49px;
+  }
+
+  .header__theme-menu {
+    align-self: center;
+    margin-block-start: 0;
+  }
+
+  .header .page-title {
+    margin-inline-start: -20px;
+  }
+
+  .page-title {
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  }
+
+  .header__title {
+    inline-size: min(100%, 364px);
+  }
+
+  .main {
+    gap: 80px;
+    padding: 60px 20px;
+  }
+
+  .section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: 20px;
+    align-items: start;
+  }
+
+  .section-what {
+    display: block;
+  }
+
+  .section-what > .section__heading {
+    max-inline-size: calc((100% - 40px) / 3);
+  }
+
+  .section-gallery__title {
+    margin-block-end: 20px;
+  }
+
+  .section-what__articles-list {
+    margin-block-start: 20px;
+  }
+
+  .gallery-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    gap: 20px;
+  }
+
+  .gallery-list__item:nth-child(1) {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    aspect-ratio: 5 / 2;
+  }
+
+  .gallery-list__item:nth-child(2) {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+
+  .gallery-list__item:nth-child(3) {
+    grid-column: 1;
+    grid-row: 2 / 4;
+  }
+
+  .gallery-list__item:nth-child(4) {
+    grid-column: 2;
+    grid-row: 2;
+    aspect-ratio: 1;
+  }
+
+  .gallery-list__item:nth-child(5) {
+    grid-column: 2 / 4;
+    grid-row: 3;
+    aspect-ratio: 3 / 2;
+  }
+
+  .gallery-list__item {
+    position: relative;
+  }
+
+  .gallery-list__item-img {
+    position: absolute;
+    inset: 0;
+    block-size: 100%;
+  }
+
+  .footer .page-title {
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  }
+}
+
+/* Десктоп: 1024px и выше. */
+@media (width >= 1024px) {
+  .header,
+  .footer {
+    min-block-size: 768px;
+  }
+
+  .header__theme-menu {
+    align-self: start;
+    justify-self: center;
+  }
+
+  .header__theme-menu-list {
+    flex-direction: row;
+  }
+
+  .section-what__articles-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .header__title {
+    inline-size: min(100%, 491px);
+  }
+
+  .header__title br {
+    display: none;
+  }
+}
